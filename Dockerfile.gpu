@@ -1,4 +1,4 @@
-FROM pytorch/pytorch:2.1.2-cuda12.1-cudnn8-runtime
+FROM pytorch/pytorch:2.16.0-cuda13.2-cudnn9-runtime
 
 WORKDIR /app
 
@@ -6,7 +6,8 @@ ARG PHEYE_MODEL=pii_en_small
 ENV PHEYE_MODEL=${PHEYE_MODEL}
 
 COPY requirements.txt /app
-RUN pip install -r requirements.txt
+# The base image installs PyTorch into Ubuntu's Python, which pip otherwise refuses to change.
+RUN pip install --break-system-packages -r requirements.txt
 
 COPY models/ /app/models/
 COPY download_model.py /app

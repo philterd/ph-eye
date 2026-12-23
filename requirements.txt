@@ -1,4 +1,10 @@
 Flask==3.1.3
-gliner==0.2.29
+# GLiNER 0.2.30 plus support for transformers 5.23 to 5.27, which has no release yet. Return to a
+# released version when there is one.
+gliner @ https://github.com/urchade/GLiNER/archive/38bb58818eccc0ecc3a1d92e5eb5fad515e93a5e.zip
+# Dockerfile.gpu's base image has this version, so change both together.
+torch==2.16.0
 waitress==3.0.2
+# Needed to load french_persons's tokenizer.
+protobuf==7.37.1
 transformers[torch]==5.25.0

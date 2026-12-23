@@ -32,7 +32,7 @@ provides tight integration with each.
 
 - **Multiple models**: Choose the model best suited to your use case at build time.
 - **Air-gapped deployment**: Models are downloaded at image build time — no outbound network access needed at runtime.
-- **GPU support**: GPU-enabled images are available via `Dockerfile.gpu` for accelerated inference with CUDA 12.1.
+- **GPU support**: GPU-enabled images are available via `Dockerfile.gpu` for accelerated inference with CUDA 13.2.
 - **REST API**: Simple JSON-based API for easy integration.
 - **Dockerized**: Easily deployable as a Docker container.
 - **Integration**: Works seamlessly with Phileas and Philter.

@@ -31,7 +31,7 @@ def predict(model, text, labels, threshold):
             "label": e["label"],
             "score": float(e["score"]),
             "text": e["text"],
-            "start": e["start"] + 1,
+            "start": e["start"],
             "end": e["end"],
         }
         for e in entities

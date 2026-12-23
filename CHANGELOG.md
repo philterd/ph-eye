@@ -5,7 +5,11 @@
 - `/find` now examines all of a long text. A model reads at most `max_len` words in one call (512 for the `ph-eye-pii-en-*` models) and ignored the rest, so an entity after that point was not returned. Longer text is now detected in overlapping windows that fit, and each entity is returned once with offsets into the whole text. A GLiNER model's limit is read from its configuration. `medical_conditions`, which is not a GLiNER model and whose detections fell off as text grew (none of three conditions found at 4,216 words), uses windows of 256 words.
 - Changed the health check response from the plain string `healthy` to a JSON body (`{"status": "UP", "applicationVersion": "..."}`).
 - Renamed the health check endpoint from `/status` to `/health`.
-- Updated GLiNER to 0.2.29. GLiNER 0.2.26 requires `transformers<5.2.0`, so it could not be installed alongside the pinned `transformers` 5.10.1.
+- Fixed the `start` offset of entities. `french_persons` reported every entity as starting one character late, and `medical_conditions` did so for a condition at the start of the text or directly after punctuation, so the first letter could be left unredacted.
+- Updated `transformers` to 5.25.0, and GLiNER to a commit after 0.2.30 that supports it (`38bb588`), because no GLiNER release does yet.
+- Pinned `torch` to 2.16.0. It was not pinned, so each build installed the newest version.
+- Added `protobuf`, without which the `french_persons` model does not load.
+- The `-gpu` images now use `pytorch/pytorch:2.16.0-cuda13.2-cudnn9-runtime` as the base image, with Python 3.12 and CUDA 13.2. They require NVIDIA driver 580 or later.
 
 ## 1.3.0 (2026-06-21)
 

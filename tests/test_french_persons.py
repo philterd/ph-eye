@@ -40,11 +40,11 @@ def test_predict_returns_entity():
     assert result[0]["end"] == 11
 
 
-def test_predict_applies_start_offset():
+def test_predict_keeps_the_start_of_the_name():
     model = MagicMock()
     model.predict_entities.return_value = [ENTITY]
     result = module.predict(model, "Jean Dupont est arrivé.", ["person"], 0.0)
-    assert result[0]["start"] == ENTITY["start"] + 1
+    assert result[0]["start"] == ENTITY["start"]
 
 
 def test_predict_score_is_float():

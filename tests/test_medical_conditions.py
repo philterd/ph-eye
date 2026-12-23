@@ -14,6 +14,8 @@
 
 from unittest.mock import MagicMock
 
+import pytest
+
 import models.medical_conditions as module
 
 DISEASE_RESULT = {"entity_group": "DISEASE_DISORDER", "score": 0.92, "word": "diabetes", "start": 14, "end": 22}
@@ -41,11 +43,17 @@ def test_predict_returns_entity():
     assert result[0]["end"] == 22
 
 
-def test_predict_applies_start_offset():
+@pytest.mark.parametrize("text, start, end, matched", [
+    ("Asthma was diagnosed.", 0, 6, "Asthma"),
+    ("She has asthma.", 7, 14, "asthma"),
+    ("History:\n  asthma", 8, 17, "asthma"),
+    ("Conditions (asthma)", 12, 18, "asthma"),
+])
+def test_predict_starts_at_the_condition(text, start, end, matched):
     pipeline = MagicMock()
-    pipeline.return_value = [DISEASE_RESULT]
-    result = module.predict(pipeline, "text", ["DISEASE_DISORDER"], 0.0)
-    assert result[0]["start"] == DISEASE_RESULT["start"] + 1
+    pipeline.return_value = [dict(DISEASE_RESULT, start=start, end=end)]
+    result = module.predict(pipeline, text, ["DISEASE_DISORDER"], 0.0)
+    assert text[result[0]["start"]:result[0]["end"]] == matched
 
 
 def test_predict_score_is_float():

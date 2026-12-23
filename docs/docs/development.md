@@ -44,7 +44,7 @@ To build a single GPU image manually:
 docker build -f Dockerfile.gpu --build-arg PHEYE_MODEL=hospitals -t philterd/ph-eye:1.4.0-hospitals-gpu .
 ```
 
-The GPU image uses `pytorch/pytorch:2.1.2-cuda12.1-cudnn8-runtime` as its base, which provides CUDA 12.1, cuDNN 8, and PyTorch pre-installed. Running a GPU image requires the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) on the host and the `--gpus all` flag.
+The GPU image uses `pytorch/pytorch:2.16.0-cuda13.2-cudnn9-runtime` as its base, which provides CUDA 13.2, cuDNN 9, and PyTorch 2.16.0. When you change the `torch` version in `requirements.txt`, change the base image to match, or the image installs PyTorch twice. Running a GPU image requires NVIDIA driver 580 or later and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) on the host and the `--gpus all` flag.
 
 The build process (both CPU and GPU):
 

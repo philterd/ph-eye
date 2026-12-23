@@ -29,6 +29,12 @@ def load():
     return model
 
 
+def skip_whitespace(text, start, end):
+    """The tokenizer counts the whitespace before a word as part of it, so move start to the word."""
+    matched = text[start:end]
+    return start + len(matched) - len(matched.lstrip())
+
+
 def predict(model, text, labels, threshold):
     results = model(text)
     return [
@@ -36,7 +42,7 @@ def predict(model, text, labels, threshold):
             "label": res["entity_group"],
             "score": float(res["score"]),
             "text": res["word"],
-            "start": res["start"] + 1,
+            "start": skip_whitespace(text, res["start"], res["end"]),
             "end": res["end"],
         }
         for res in results

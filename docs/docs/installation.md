@@ -18,7 +18,7 @@ See [Available models](index.md#available-models) for the full list of image tag
 
 ## Running with Docker (GPU)
 
-GPU-enabled images require the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) on the host. Use the `-gpu` image tag and pass `--gpus all`:
+GPU-enabled images use CUDA 13.2. They require NVIDIA driver 580 or later and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) on the host. Use the `-gpu` image tag and pass `--gpus all`:
 
 ```bash
 docker run --gpus all -p 5000:5000 philterd/ph-eye:1.4.0-pii_en_small-gpu
