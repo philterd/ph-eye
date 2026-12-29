@@ -32,6 +32,8 @@ The `build-docker-image.sh` script reads the version from `app.py` and builds on
 
 This produces tags of the form `philterd/ph-eye:<version>-<model>` (CPU) and `philterd/ph-eye:<version>-<model>-gpu` (GPU). All images are pushed to the same Docker Hub repository.
 
+`push-docker-images.sh` pushes them. It first scans every image with [Trivy](https://trivy.dev), which must be installed, and stops before pushing anything if an image has a high or critical vulnerability with a fix available, or if a version tag is already published with a different image. Set `SKIP_SCAN=1` to push without the scan, or `OVERWRITE=1` to replace a published version. Record an exception in `.trivyignore`. `latest` and `latest-gpu` can always be replaced.
+
 To build a single CPU image manually:
 
 ```bash
