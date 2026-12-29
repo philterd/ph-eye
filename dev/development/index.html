@@ -555,6 +555,7 @@
 <pre><code class="language-bash">./build-docker-images.sh
 </code></pre>
 <p>This produces tags of the form <code>philterd/ph-eye:&lt;version&gt;-&lt;model&gt;</code> (CPU) and <code>philterd/ph-eye:&lt;version&gt;-&lt;model&gt;-gpu</code> (GPU). All images are pushed to the same Docker Hub repository.</p>
+<p><code>push-docker-images.sh</code> pushes them. It first scans every image with <a href="https://trivy.dev">Trivy</a>, which must be installed, and stops before pushing anything if an image has a high or critical vulnerability with a fix available, or if a version tag is already published with a different image. Set <code>SKIP_SCAN=1</code> to push without the scan, or <code>OVERWRITE=1</code> to replace a published version. Record an exception in <code>.trivyignore</code>. <code>latest</code> and <code>latest-gpu</code> can always be replaced.</p>
 <p>To build a single CPU image manually:</p>
 <pre><code class="language-bash">docker build --build-arg PHEYE_MODEL=hospitals -t philterd/ph-eye:1.4.0-hospitals .
 </code></pre>
